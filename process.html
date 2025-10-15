@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Process | UX/UI Project</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section .container::before {
+            content: '';
+            position: absolute;
+            top: -2rem;
+            left: -1rem;
+            right: -1rem;
+            bottom: -2rem;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+
+        .section:hover .container::before {
+            opacity: 1;
+        }
+
+        /* Header */
+        .header {
+            padding: 3rem 0 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(49, 98, 183, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(49, 98, 183, 0.05) 0%, transparent 50%);
+            animation: floatBackground 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%),
+                radial-gradient(circle at 80% 20%, rgba(49, 98, 183, 0.03) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        @keyframes floatBackground {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-10px, -10px) rotate(1deg); }
+            50% { transform: translate(10px, -5px) rotate(-1deg); }
+            75% { transform: translate(-5px, 10px) rotate(0.5deg); }
+        }
+
+        .hero-title {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-title .quote {
+            font-style: italic;
+            color: #3162b7;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .quote::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: -2px;
+            right: -2px;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, rgba(49, 98, 183, 0.2), transparent);
+            border-radius: 4px;
+            opacity: 0.7;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #3162b7;
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+        }
+
+        .section-content {
+            font-size: 1.125rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        .section-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(49, 98, 183, 0.03), transparent);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        /* Goal Section */
+        .goal {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            position: relative;
+        }
+
+        .goal::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(49, 98, 183, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        /* Outcome Section */
+        .outcome {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+        }
+
+        .outcome::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(49, 98, 183, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 85% 85%, rgba(49, 98, 183, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        /* Takeaway Section */
+        .takeaway {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .takeaway::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(49, 98, 183, 0.02), transparent);
+            transform: rotate(15deg);
+            animation: gentleFloat 12s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: rotate(15deg) translateY(0); }
+            50% { transform: rotate(15deg) translateY(-20px); }
+        }
+
+        .outcome-list {
+            margin-top: 2rem;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .outcome-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid rgba(233, 236, 239, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .outcome-list li:hover {
+            background: rgba(49, 98, 183, 0.02);
+            transform: translateX(5px);
+            border-radius: 8px;
+            margin: 0 -1rem;
+            padding-left: 3rem;
+        }
+
+        .outcome-list li:last-child {
+            border-bottom: none;
+        }
+
+        .outcome-list li::before {
+            content: '•';
+            color: #3162b7;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .outcome-list li:hover::before {
+            color: #3162b7;
+            transform: scale(1.2);
+        }
+
+        .takeaway .section-content {
+            font-size: 1.2rem;
+            color: #2d2d2d;
+            font-weight: 400;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #3162b7 0%, #3162b7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.2em;
+            background-position: 0 88%;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .header {
+                padding: 2rem 0 4rem 0;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-content {
+                font-size: 1rem;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Back Button */
+        /* Top Header Layout */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            z-index: 1000;
+        }
+
+        .back-button {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: #333333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: #3162b7;
+        }
+
+        /* Menu System Styling - EXACT COPY FROM INDEX PAGE */
+        .menu-icon {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5px 0;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background-color: #1a1a1a;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        .menu-icon:hover span {
+            background-color: #3162b7;
+        }
+
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* FULL PAGE MENU OVERLAY - EXACT COPY FROM INDEX PAGE */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 250;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .menu-item {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 600;
+            color: #333333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            background: transparent;
+            border: 2px solid transparent;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .menu-overlay.active .menu-item {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .menu-overlay.active .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-overlay.active .menu-item:nth-child(2) { animation-delay: 0.15s; }
+        .menu-overlay.active .menu-item:nth-child(3) { animation-delay: 0.2s; }
+        .menu-overlay.active .menu-item:nth-child(4) { animation-delay: 0.25s; }
+        .menu-overlay.active .menu-item:nth-child(5) { animation-delay: 0.3s; }
+        .menu-overlay.active .menu-item:nth-child(6) { animation-delay: 0.35s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-item:hover {
+            color: #3162b7;
+            border-color: #3162b7;
+            background: rgba(49, 98, 183, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Specific hover colors for each menu item based on index page section colors */
+        .menu-item[data-section="virtual-fitting"]:hover {
+            color: #A82B37 !important;
+            border-color: #A82B37 !important;
+            background: rgba(168, 43, 55, 0.05) !important;
+        }
+
+        .menu-item[data-section="design-process"]:hover {
+            color: #3162b7;
+            border-color: #3162b7;
+            background: rgba(49, 98, 183, 0.05);
+        }
+
+        .menu-item[data-section="skills-tools"]:hover {
+            color: #6c7956;
+            border-color: #6c7956;
+            background: rgba(108, 121, 86, 0.05);
+        }
+
+        .menu-item[data-section="numbers-matter"]:hover {
+            color: #D08E83;
+            border-color: #D08E83;
+            background: rgba(208, 142, 131, 0.05);
+        }
+
+        .menu-item[data-section="whats-next"]:hover {
+            color: #e69c1b;
+            border-color: #e69c1b;
+            background: rgba(230, 156, 27, 0.05);
+        }
+
+        .menu-item[data-section="contact"]:hover {
+            color: #a75d6d;
+            border-color: #a75d6d;
+            background: rgba(167, 93, 109, 0.05);
+        }
+
+        .menu-item.current-page {
+            color: #3162b7;
+            cursor: default;
+        }        /* Enhanced Hero Section */
+        .header {
+            padding: 3rem 0 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(49, 98, 183, 0.03) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hero-title {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-title .quote {
+            font-style: italic;
+            color: #3162b7;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title .quote::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3162b7, transparent);
+            animation: underlineExpand 1.5s ease-out 1.5s forwards;
+        }
+        
+        @keyframes underlineExpand {
+            to {
+                width: 100%;
+            }
+        }
+        
+        /* Enhanced Section Animations */
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(49, 98, 183, 0.02), transparent);
+            transition: width 0.8s ease;
+            z-index: -1;
+        }
+        
+        .section:hover::before {
+            width: 100%;
+        }
+        
+        /* Enhanced Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3162b7, #ff6b7a);
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .section.visible .section-title::after {
+            width: 60px;
+        }
+        
+        .section-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: letterDrop 0.6s ease-out forwards;
+        }
+        
+        @keyframes letterDrop {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Enhanced Section Content */
+        .section-content {
+            font-size: 1.125rem;
+            color: #4a4a4a;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+        
+        .section-content p {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease;
+        }
+        
+        .section.visible .section-content p {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .section.visible .section-content p:nth-child(1) { transition-delay: 0.2s; }
+        .section.visible .section-content p:nth-child(2) { transition-delay: 0.4s; }
+        .section.visible .section-content p:nth-child(3) { transition-delay: 0.6s; }
+        
+        /* Enhanced Highlight Effect */
+        .highlight {
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+        
+        /* Enhanced Problem Section */
+        .problem {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            position: relative;
+        }
+
+        .problem::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(49, 98, 183, 0.03), transparent);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        /* Enhanced Goal Section */
+        .goal {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            position: relative;
+        }
+
+        /* Enhanced Outcome Section */
+        .outcome {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+        }
+
+        .outcome::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(49, 98, 183, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 85% 85%, rgba(49, 98, 183, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        /* Enhanced Takeaway Section */
+        .takeaway {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .takeaway::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(49, 98, 183, 0.02), transparent);
+            transform: rotate(15deg);
+            animation: gentleFloat 12s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: rotate(15deg) translateY(0); }
+            50% { transform: rotate(15deg) translateY(-20px); }
+        }
+
+        .takeaway .section-content {
+            font-size: 1.2rem;
+            color: #2d2d2d;
+            font-weight: 400;
+        }
+        
+        /* Mouse Trail Effect */
+        .mouse-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: rgba(49, 98, 183, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Loading Animation */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+        
+        .page-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(49, 98, 183, 0.1);
+            border-top: 3px solid #3162b7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loader-text {
+            color: #3162b7;
+            font-weight: 500;
+        }
+        
+        /* Responsive touch interactions */
+        @media (hover: none) and (pointer: coarse) {
+            .custom-cursor {
+                display: none;
+            }
+            
+            * {
+                cursor: auto;
+            }
+            
+            .back-button:active {
+                transform: scale(0.95);
+            }
+        }
+        
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Carousel Styles - Enhanced Professional Design */
+        .carousel-container {
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            overflow: hidden;
+        }
+
+        /* Enhanced Navigation Menu */
+        .carousel-nav {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                0 2px 8px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-nav:hover {
+            transform: translateY(-50%) scale(1.02);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.15),
+                0 4px 12px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-item {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            background: transparent;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 2px solid transparent;
+            min-width: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(49, 98, 183, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            background: rgba(49, 98, 183, 0.05);
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 
+                0 4px 16px rgba(49, 98, 183, 0.15),
+                0 2px 8px rgba(0, 0, 0, 0.05);
+            border-color: rgba(49, 98, 183, 0.2);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(49, 98, 183, 0.1) 0%, rgba(49, 98, 183, 0.05) 100%);
+            border-color: #3162b7;
+            transform: translateX(12px) scale(1.05);
+            box-shadow: 
+                0 6px 20px rgba(49, 98, 183, 0.2),
+                0 2px 8px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid #3162b7;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            opacity: 0.8;
+        }
+
+        .nav-label {
+            font-weight: 500;
+            color: #2d2d2d;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-item:hover .nav-label {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .nav-item.active .nav-label {
+            color: #3162b7;
+            font-weight: 600;
+        }
+
+        /* Enhanced Carousel Wrapper */
+        .carousel-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            margin-left: 220px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100vh;
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 3rem 8rem 3rem;
+            position: relative;
+            opacity: 0.7;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .carousel-slide .container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Enhanced Section Titles */
+        .carousel-slide .section-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 2.5rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .carousel-slide.active .section-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .carousel-slide .section-title::after {
+            content: '';
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3162b7, #ff6b7a);
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+            transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
+            box-shadow: 0 2px 8px rgba(49, 98, 183, 0.3);
+        }
+
+        .carousel-slide.active .section-title::after {
+            width: 80px;
+        }
+
+        /* Enhanced Section Content */
+        .carousel-slide .section-content {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            line-height: 1.8;
+        }
+
+        .carousel-slide .section-content p {
+            margin-bottom: 1.8rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide.active .section-content p:nth-child(1) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+        .carousel-slide.active .section-content p:nth-child(2) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.7s;
+        }
+
+        .carousel-slide.active .section-content p:nth-child(3) {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.9s;
+        }
+
+        /* Enhanced Carousel Arrows */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(49, 98, 183, 0.1);
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10;
+            color: #3162b7;
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 4px 16px rgba(0, 0, 0, 0.1),
+                0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .carousel-arrow:hover {
+            background: #3162b7;
+            color: white;
+            border-color: #3162b7;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 
+                0 8px 24px rgba(49, 98, 183, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-arrow:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-arrow svg {
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-arrow:hover svg {
+            transform: scale(1.1);
+        }
+
+        .carousel-arrow-prev {
+            left: 2rem;
+        }
+
+        .carousel-arrow-next {
+            right: 2rem;
+        }
+
+        .carousel-arrow:disabled,
+        .carousel-arrow[style*="pointer-events: none"] {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: translateY(-50%) scale(0.9);
+        }
+
+        /* Progress Dots */
+        .carousel-dots {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(49, 98, 183, 0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .dot:hover {
+            background: rgba(49, 98, 183, 0.6);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: #3162b7;
+            transform: scale(1.3);
+            box-shadow: 0 0 0 4px rgba(49, 98, 183, 0.2);
+        }
+
+        .dot.active::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Slide-specific enhanced backgrounds */
+        .carousel-slide.problem {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            position: relative;
+        }
+
+        .carousel-slide.problem::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(49, 98, 183, 0.03), transparent);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        .carousel-slide.goal {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            position: relative;
+        }
+
+        .carousel-slide.goal::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(49, 98, 183, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .carousel-slide.outcome {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+        }
+
+        .carousel-slide.outcome::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(49, 98, 183, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 85% 85%, rgba(49, 98, 183, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        .carousel-slide.takeaway {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-slide.takeaway::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(49, 98, 183, 0.02), transparent);
+            transform: rotate(15deg);
+            animation: gentleFloat 12s ease-in-out infinite;
+        }
+
+        /* Enhanced Mobile Responsive */
+        @media (max-width: 768px) {
+            .carousel-nav {
+                position: fixed;
+                bottom: 8rem;
+                left: 50%;
+                transform: translateX(-50%);
+                flex-direction: row;
+                gap: 0.5rem;
+                padding: 1rem 1.5rem;
+                border-radius: 1.5rem;
+                backdrop-filter: blur(25px) saturate(180%);
+                width: auto;
+                max-width: 90vw;
+                min-width: auto;
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .carousel-nav::before {
+                left: 1.5rem;
+                right: 1.5rem;
+                top: 50%;
+                bottom: auto;
+                width: auto;
+                height: 2px;
+                background: linear-gradient(
+                    to right,
+                    transparent 0%,
+                    rgba(49, 98, 183, 0.3) 20%,
+                    rgba(49, 98, 183, 0.6) 50%,
+                    rgba(49, 98, 183, 0.3) 80%,
+                    transparent 100%
+                );
+                transform: translateY(-50%);
+            }
+
+            .nav-item {
+                padding: 0.75rem 1rem;
+                min-width: auto;
+                justify-content: center;
+                flex: 1;
+                border-radius: 0.5rem;
+            }
+
+            .nav-item:hover,
+            .nav-item.active {
+                transform: scale(1.05);
+            }
+
+            .nav-item.active::after {
+                left: 50%;
+                right: auto;
+                top: -1px;
+                bottom: auto;
+                transform: translateX(-50%);
+                width: 30px;
+                height: 3px;
+                background: linear-gradient(
+                    to right,
+                    transparent,
+                    #3162b7,
+                    transparent
+                );
+            }
+
+            .nav-label {
+                font-size: 0.8rem;
+                text-align: center;
+                color: #4a4a4a;
+            }
+
+            .nav-item:hover .nav-label {
+                color: #2d2d2d;
+            }
+
+            .nav-item.active .nav-label {
+                color: #3162b7;
+            }
+
+            .carousel-wrapper {
+                margin-left: 0;
+            }
+
+            .carousel-slide {
+                padding: 2rem 1.5rem 6rem 1.5rem;
+            }
+
+            .carousel-arrow {
+                width: 48px;
+                height: 48px;
+            }
+
+            .carousel-arrow-prev {
+                left: 1rem;
+            }
+
+            .carousel-arrow-next {
+                right: 1rem;
+            }
+
+            .carousel-dots {
+                bottom: 1rem;
+                gap: 0.75rem;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .progress-bar {
+                width: 80px;
+            }
+        }
+
+        /* Additional Microinteractions */
+        @keyframes shimmer {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: rotate(15deg) translateY(0); }
+            50% { transform: rotate(15deg) translateY(-20px); }
+        }
+
+        /* Ripple effect for interactions */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(49, 98, 183, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Performance optimizations */
+        .carousel-container,
+        .carousel-track,
+        .carousel-slide,
+        .nav-item,
+        .carousel-arrow {
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-track,
+            .carousel-slide .section-title,
+            .carousel-slide .section-content p,
+            .nav-item,
+            .carousel-arrow,
+            .progress-bar::after {
+                transition-duration: 0.1s !important;
+                animation: none !important;
+            }
+        }
+        
+        /* Performance optimizations */
+        .section,
+        .hero-title,
+        .back-button {
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Header with Menu and Home -->
+    <header class="top-header">
+        <nav class="menu">
+            <div class="menu-icon" id="menuIcon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <a href="index.html" class="back-button">Home</a>
+    </header>
+
+    <!-- Full Page Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" data-section="virtual-fitting">VIRTUAL FITTING ROOM</div>
+                <div class="menu-item current-page" data-section="design-process">THE PROCESS</div>
+                <div class="menu-item" data-section="skills-tools">SKILLS & TOOLS</div>
+                <div class="menu-item" data-section="numbers-matter">NUMBERS THAT MATTER</div>
+                <div class="menu-item" data-section="whats-next">BEHIND THE SCENES</div>
+                <div class="menu-item" data-section="contact">CONTACT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="header">
+        <div class="container">
+            <h1 class="hero-title">Research → Define → Ideate → Prototype → Test → Iterate → <span class="quote">Implement → Evaluate</span></h1>
+        </div>
+    </section>
+
+    <!-- Carousel Container -->
+    <div class="carousel-container">
+        <!-- Carousel Navigation Menu -->
+        <div class="carousel-nav">
+            <div class="nav-item active" data-slide="0">
+                <div class="nav-label">Understanding</div>
+            </div>
+            <div class="nav-item" data-slide="1">
+                <div class="nav-label">Research</div>
+            </div>
+            <div class="nav-item" data-slide="2">
+                <div class="nav-label">Defining</div>
+            </div>
+            <div class="nav-item" data-slide="3">
+                <div class="nav-label">Ideation</div>
+            </div>
+            <div class="nav-item" data-slide="4">
+                <div class="nav-label">Prototyping</div>
+            </div>
+            <div class="nav-item" data-slide="5">
+                <div class="nav-label">Testing</div>
+            </div>
+            <div class="nav-item" data-slide="6">
+                <div class="nav-label">Refinement</div>
+            </div>
+            <div class="nav-item" data-slide="7">
+                <div class="nav-label">Takeaway</div>
+            </div>
+        </div>
+
+        <!-- Carousel Content -->
+        <div class="carousel-wrapper">
+            <div class="carousel-track">
+                <!-- 1. Understanding the Problem -->
+                <div class="carousel-slide active problem">
+                    <div class="container">
+                        <h2 class="section-title">Understanding the Problem</h2>
+                        <div class="section-content">
+                            <p>Before designing anything, I needed to understand why online shopping often feels impersonal and frustrating. We explored user pain points like uncertainty about fit, lack of body representation, and fear of wasting money or time.</p>
+                            <p>This stage grounded us in empathy, focusing on real users and real frustrations, not assumptions.</p>
+                            <p><strong>Why it mattered:</strong> Understanding emotions behind user behaviour helped us frame the challenge as more than just a 'fit' problem, it was about rebuilding trust and confidence in the online shopping experience and making it more reliable.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Research & Discovery -->
+                <div class="carousel-slide goal">
+                    <div class="container">
+                        <h2 class="section-title">Research & Discovery</h2>
+                        <div class="section-content">
+                            <p>I ran surveys, interviews, and a few focus-style discussions to uncover shopping habits and emotional triggers. Users told us what they hated ("clothes looking different on them compared to the model") and what they needed ("I just want to know if it'll look good on me").</p>
+                            <p>From this, I mapped user journeys, identified recurring barriers, and built empathy maps that visualised what users think, feel, do, and say while shopping online.</p>
+                            <p><strong>Why it mattered:</strong> The data gave me patterns, but the emotions gave me direction. Every later design decision tied back to something a user had said or felt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Defining the Experience -->
+                <div class="carousel-slide outcome">
+                    <div class="container">
+                        <h2 class="section-title">Defining the Experience</h2>
+                        <div class="section-content">
+                            <p>I translated research insights into clear design goals and user personas. Each persona captured a type of shopper: the student, the fashion-conscious user, the busy parent etc, each with unique frustrations and motivations.</p>
+                            <p>I used these to guide design priorities.</p>
+                            <p><strong>Why it mattered:</strong> This helped me understand different user contexts, which in turn guided me to design an experience that felt relevant to all types of users. Whether they were shopping quickly, browsing for style, or buying thoughtfully, the focus was on inclusivity and intentional design, ensuring every user's needs were met, no matter who they were.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Ideation & Sketching -->
+                <div class="carousel-slide takeaway">
+                    <div class="container">
+                        <h2 class="section-title">Ideation & Sketching</h2>
+                        <div class="section-content">
+                            <p>Before diving into tools, I explored ideas through hand sketches, storyboards, and Miro brainstorming sessions.</p>
+                            <p>I experimented with different flows such as how might someone use the fitting room? How could it feel guided rather than technical? etc.</p>
+                            <p><strong>Why it mattered:</strong> This stage helped me focus on emotions, so how each stage and screen should feel to use, not just how it should work and look.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Prototyping & Design -->
+                <div class="carousel-slide problem">
+                    <div class="container">
+                        <h2 class="section-title">Prototyping & Design</h2>
+                        <div class="section-content">
+                            <p>Using Figma, I built low-fidelity wireframes that evolved into high-fidelity prototypes with the use of Javascript, CSS and HTML. The focus wasn't just on aesthetics but flow and use, creating a smooth journey from start to finish, where every step felt intuitive and non-intrusive.</p>
+                            <p><strong>Why it mattered:</strong> This was where empathy met execution. The design needed to look good — but more importantly, it needed to meet needs and expectations of users, which I had gathered from my earlier research.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. User Testing & Iteration -->
+                <div class="carousel-slide goal">
+                    <div class="container">
+                        <h2 class="section-title">User Testing & Iteration</h2>
+                        <div class="section-content">
+                            <p>I tested the prototype with users to observe their reactions and get honest feedback.</p>
+                            <p>We noticed small but powerful things such as moments of hesitation, confusion, or delight, and used them to refine the experience.</p>
+                            <p><strong>Why it mattered:</strong> Every round of feedback brought the product closer to what our users wanted and helped us see the gaps and issues I couldn't on our own.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Refinement & Final Insights -->
+                <div class="carousel-slide outcome">
+                    <div class="container">
+                        <h2 class="section-title">Refinement & Final Insights</h2>
+                        <div class="section-content">
+                            <p>After several testing rounds, we refined the visuals, micro-interactions, and accessibility details based on real user feedback.</p>
+                            <p>We simplified onboarding, clarified privacy settings, and adjusted key interactions to reduce friction and build trust.</p>
+                            <p><strong>Why it mattered:</strong> These refinements made the experience faster, clearer, and more consistent — aligning the final design with real user expectations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Takeaway -->
+                <div class="carousel-slide takeaway">
+                    <div class="container">
+                        <h2 class="section-title">The Takeaway</h2>
+                        <div class="section-content">
+                            <p>The process wasn't a checklist, it was a conversation with users.</p>
+                            <p>Every decision, from the colour of a button to the order of a step, came back to one question: <span class="highlight">how will this make users feel?</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Arrows -->
+            <button class="carousel-arrow carousel-arrow-prev" aria-label="Previous slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="carousel-arrow carousel-arrow-next" aria-label="Next slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Progress Dots -->
+        <div class="carousel-dots">
+            <div class="dot active" data-slide="0"></div>
+            <div class="dot" data-slide="1"></div>
+            <div class="dot" data-slide="2"></div>
+            <div class="dot" data-slide="3"></div>
+            <div class="dot" data-slide="4"></div>
+            <div class="dot" data-slide="5"></div>
+            <div class="dot" data-slide="6"></div>
+            <div class="dot" data-slide="7"></div>
+        </div>
+    </div>
+
+    <script>
+        // ENHANCED CAROUSEL WITH ADVANCED MICROINTERACTIONS
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✨ Initializing enhanced professional carousel...');
+            
+            // Carousel elements
+            const track = document.querySelector('.carousel-track');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const navItems = document.querySelectorAll('.nav-item');
+            const prevButton = document.querySelector('.carousel-arrow-prev');
+            const nextButton = document.querySelector('.carousel-arrow-next');
+            const dots = document.querySelectorAll('.dot');
+            const carouselNav = document.querySelector('.carousel-nav');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            let isTransitioning = false;
+            
+            // Enhanced ripple effect function
+            function createRipple(element, event) {
+                const ripple = document.createElement('span');
+                const rect = element.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left - size / 2;
+                const y = event.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                element.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+            
+            // Enhanced update carousel function with staggered animations
+            function updateCarousel(direction = 'next') {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                
+                // Add directional classes for enhanced transitions
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update active slide with enhanced animations
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('active');
+                    if (index === currentSlide) {
+                        setTimeout(() => {
+                            slide.classList.add('active');
+                            animateSlideContent(slide);
+                        }, 200);
+                    }
+                });
+                
+                // Update navigation with enhanced feedback
+                navItems.forEach((item, index) => {
+                    item.classList.remove('active');
+                    if (index === currentSlide) {
+                        item.classList.add('active');
+                        // Add a subtle pulse effect to active nav item
+                        item.style.animation = 'none';
+                        setTimeout(() => {
+                            item.style.animation = 'pulse 0.6s ease-out';
+                        }, 10);
+                    }
+                });
+                
+                // Update dots
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+                
+                // Update arrow states with enhanced visual feedback
+                updateArrowStates();
+                
+                // Reset transition flag
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 800);
+                
+                // Trigger haptic feedback on mobile
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(50);
+                }
+            }
+            
+            // Animate slide content with staggered effects
+            function animateSlideContent(slide) {
+                const title = slide.querySelector('.section-title');
+                const paragraphs = slide.querySelectorAll('.section-content p');
+                
+                // Reset animations
+                if (title) {
+                    title.style.transform = 'translateY(40px)';
+                    title.style.opacity = '0';
+                }
+                
+                paragraphs.forEach(p => {
+                    p.style.transform = 'translateY(30px)';
+                    p.style.opacity = '0';
+                });
+                
+                // Animate title
+                setTimeout(() => {
+                    if (title) {
+                        title.style.transform = 'translateY(0)';
+                        title.style.opacity = '1';
+                    }
+                }, 100);
+                
+                // Animate paragraphs with stagger
+                paragraphs.forEach((p, index) => {
+                    setTimeout(() => {
+                        p.style.transform = 'translateY(0)';
+                        p.style.opacity = '1';
+                    }, 300 + (index * 200));
+                });
+            }
+            
+            // Update arrow states with enhanced visual feedback
+            function updateArrowStates() {
+                const isFirst = currentSlide === 0;
+                const isLast = currentSlide === totalSlides - 1;
+                
+                prevButton.style.opacity = isFirst ? '0.3' : '1';
+                nextButton.style.opacity = isLast ? '0.3' : '1';
+                prevButton.style.pointerEvents = isFirst ? 'none' : 'auto';
+                nextButton.style.pointerEvents = isLast ? 'none' : 'auto';
+                
+                // Add scale effect for disabled state
+                prevButton.style.transform = isFirst ? 
+                    'translateY(-50%) scale(0.9)' : 'translateY(-50%) scale(1)';
+                nextButton.style.transform = isLast ? 
+                    'translateY(-50%) scale(0.9)' : 'translateY(-50%) scale(1)';
+            }
+            
+            // Enhanced navigation function
+            function goToSlide(slideIndex, direction = 'next') {
+                if (slideIndex >= 0 && slideIndex < totalSlides && slideIndex !== currentSlide) {
+                    direction = slideIndex > currentSlide ? 'next' : 'prev';
+                    currentSlide = slideIndex;
+                    updateCarousel(direction);
+                }
+            }
+            
+            // Enhanced navigation item interactions
+            navItems.forEach((item, index) => {
+                // Mouse enter effect
+                item.addEventListener('mouseenter', () => {
+                    if (index !== currentSlide) {
+                        item.style.transform = 'translateX(8px) scale(1.02)';
+                    }
+                });
+                
+                // Mouse leave effect
+                item.addEventListener('mouseleave', () => {
+                    if (index !== currentSlide) {
+                        item.style.transform = 'translateX(0) scale(1)';
+                    }
+                });
+                
+                // Click interaction with ripple
+                item.addEventListener('click', (e) => {
+                    createRipple(item, e);
+                    goToSlide(index);
+                    
+                    // Add clicked animation
+                    item.style.transform = 'translateX(12px) scale(0.98)';
+                    setTimeout(() => {
+                        item.style.transform = index === currentSlide ? 
+                            'translateX(12px) scale(1.05)' : 'translateX(0) scale(1)';
+                    }, 150);
+                });
+            });
+            
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', (e) => {
+                    createRipple(dot, e);
+                    goToSlide(index);
+                });
+            });
+            
+            // Enhanced arrow navigation with haptic feedback
+            prevButton.addEventListener('click', (e) => {
+                if (currentSlide > 0) {
+                    createRipple(prevButton, e);
+                    goToSlide(currentSlide - 1, 'prev');
+                }
+            });
+            
+            nextButton.addEventListener('click', (e) => {
+                if (currentSlide < totalSlides - 1) {
+                    createRipple(nextButton, e);
+                    goToSlide(currentSlide + 1, 'next');
+                }
+            });
+            
+            // Enhanced keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (isTransitioning) return;
+                
+                switch(e.key) {
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        if (currentSlide > 0) {
+                            goToSlide(currentSlide - 1, 'prev');
+                        }
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        if (currentSlide < totalSlides - 1) {
+                            goToSlide(currentSlide + 1, 'next');
+                        }
+                        break;
+                    case 'Home':
+                        e.preventDefault();
+                        goToSlide(0);
+                        break;
+                    case 'End':
+                        e.preventDefault();
+                        goToSlide(totalSlides - 1);
+                        break;
+                    case '1':
+                    case '2':
+                    case '3':
+                    case '4':
+                        e.preventDefault();
+                        const slideNum = parseInt(e.key) - 1;
+                        if (slideNum < totalSlides) {
+                            goToSlide(slideNum);
+                        }
+                        break;
+                }
+            });
+            
+            // Enhanced touch/swipe support with momentum
+            let touchStartX = 0;
+            let touchEndX = 0;
+            let touchStartTime = 0;
+            let touchEndTime = 0;
+            
+            track.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartTime = Date.now();
+            });
+            
+            track.addEventListener('touchmove', (e) => {
+                e.preventDefault(); // Prevent scrolling
+            });
+            
+            track.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndTime = Date.now();
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const velocityThreshold = 0.5;
+                const diff = touchStartX - touchEndX;
+                const timeDiff = touchEndTime - touchStartTime;
+                const velocity = Math.abs(diff) / timeDiff;
+                
+                if (Math.abs(diff) > swipeThreshold || velocity > velocityThreshold) {
+                    if (diff > 0 && currentSlide < totalSlides - 1) {
+                        // Swipe left - next slide
+                        goToSlide(currentSlide + 1, 'next');
+                    } else if (diff < 0 && currentSlide > 0) {
+                        // Swipe right - previous slide
+                        goToSlide(currentSlide - 1, 'prev');
+                    }
+                }
+            }
+            
+            // Enhanced navigation menu hover effects
+            carouselNav.addEventListener('mouseenter', () => {
+                carouselNav.style.transform = 'translateY(-50%) scale(1.02)';
+            });
+            
+            carouselNav.addEventListener('mouseleave', () => {
+                carouselNav.style.transform = 'translateY(-50%) scale(1)';
+            });
+            
+            // Add custom pulse animation for active states
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                    100% { transform: scale(1); }
+                }
+                
+                @keyframes slideIn {
+                    from { transform: translateX(30px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                
+                @keyframes bounceIn {
+                    0% { transform: scale(0.3); opacity: 0; }
+                    50% { transform: scale(1.05); }
+                    70% { transform: scale(0.9); }
+                    100% { transform: scale(1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Initialize carousel with enhanced loading
+            function initializeCarousel() {
+                updateCarousel();
+                slides[0].classList.add('active');
+                animateSlideContent(slides[0]);
+                
+                // Add entrance animations to navigation
+                navItems.forEach((item, index) => {
+                    item.style.animation = `slideIn 0.6s ease-out ${index * 0.1}s both`;
+                });
+                
+                // Add entrance animation to dots
+                dots.forEach((dot, index) => {
+                    dot.style.animation = `bounceIn 0.6s ease-out ${0.6 + index * 0.1}s both`;
+                });
+            }
+            
+            // Page loading with enhanced transitions
+            const pageLoader = document.getElementById('pageLoader');
+            
+            setTimeout(() => {
+                pageLoader.classList.add('hidden');
+                setTimeout(initializeCarousel, 200);
+            }, 1500);
+            
+            // Performance monitoring with adaptive behavior
+            let frameCount = 0;
+            let lastTime = performance.now();
+            
+            function monitorPerformance() {
+                frameCount++;
+                const currentTime = performance.now();
+                
+                if (currentTime - lastTime >= 1000) {
+                    const fps = Math.round(frameCount * 1000 / (currentTime - lastTime));
+                    
+                    if (fps < 30) {
+                        // Reduce animations for better performance
+                        document.body.classList.add('reduce-motion');
+                        console.log('⚡ Reduced animations for better performance');
+                    }
+                    
+                    frameCount = 0;
+                    lastTime = currentTime;
+                }
+                
+                requestAnimationFrame(monitorPerformance);
+            }
+            
+            monitorPerformance();
+            
+            console.log('✨ Enhanced professional carousel initialized successfully!');
+        });
+
+        // FULL PAGE MENU SYSTEM - Enhanced with same professional styling
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuIcon = document.getElementById('menuIcon');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const menuItems = document.querySelectorAll('.menu-item');
+            console.log('Found menu items:', menuItems.length);
+            menuItems.forEach((item, index) => {
+                console.log(`Menu item ${index}:`, item.textContent, 'data-section:', item.getAttribute('data-section'));
+            });
+            
+            // Enhanced menu toggle with smooth animations
+            menuIcon.addEventListener('click', (e) => {
+                createMenuRipple(menuIcon, e);
+                
+                if (menuOverlay.classList.contains('active')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+            
+            function createMenuRipple(element, event) {
+                const ripple = document.createElement('span');
+                const rect = element.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left - size / 2;
+                const y = event.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(49, 98, 183, 0.3);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                element.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            }
+            
+            function openMenu() {
+                menuOverlay.classList.add('active');
+                menuIcon.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Stagger menu item animations
+                menuItems.forEach((item, index) => {
+                    item.style.animation = `fadeInUp 0.5s ease forwards`;
+                    item.style.animationDelay = `${0.1 + index * 0.05}s`;
+                });
+            }
+            
+            function closeMenu() {
+                menuOverlay.classList.remove('active');
+                menuIcon.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset animations
+                menuItems.forEach(item => {
+                    item.style.animation = '';
+                    item.style.animationDelay = '';
+                });
+            }
+            
+            // Enhanced menu item interactions
+            menuItems.forEach((item, index) => {
+                item.addEventListener('mouseenter', () => {
+                    item.style.transform = 'translateY(-2px) scale(1.02)';
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'translateY(0) scale(1)';
+                });
+                
+                item.addEventListener('click', (e) => {
+                    console.log('Menu item clicked:', item.textContent);
+                    console.log('Section attribute:', item.getAttribute('data-section'));
+                    
+                    const sectionAttribute = item.getAttribute('data-section');
+                    
+                    // Quick test - direct navigation for virtual fitting room
+                    if (sectionAttribute === 'virtual-fitting') {
+                        console.log('Virtual fitting room clicked - navigating directly');
+                        window.location.href = 'virtual-fitting-room.html';
+                        return;
+                    }
+                    
+                    createMenuRipple(item, e);
+                    console.log('Processing section:', sectionAttribute);
+                    closeMenu();
+                    
+                    // Enhanced transition overlay
+                    const transitionOverlay = document.createElement('div');
+                    transitionOverlay.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100vw;
+                        height: 100vh;
+                        background: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: blur(20px) saturate(180%);
+                        z-index: 9999;
+                        opacity: 0;
+                        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #333333;
+                        font-size: 1.2rem;
+                        font-weight: 500;
+                    `;
+                    
+                    const sectionName = item.textContent;
+                    let sectionColor = '#3162b7';
+                    
+                    switch (sectionAttribute) {
+                        case 'virtual-fitting': sectionColor = '#A82B37'; break;
+                        case 'design-process': sectionColor = '#3162b7'; break;
+                        case 'skills-tools': sectionColor = '#6c7956'; break;
+                        case 'numbers-matter': sectionColor = '#D08E83'; break;
+                        case 'whats-next': sectionColor = '#e69c1b'; break;
+                        case 'contact': sectionColor = '#a75d6d'; break;
+                    }
+                    
+                    transitionOverlay.innerHTML = `
+                        <div style="text-align: center; transform: translateY(20px); opacity: 0; transition: all 0.6s ease 0.3s;">
+                            <div style="margin-bottom: 1rem; opacity: 0.7; font-size: 1rem;">Navigating to</div>
+                            <div style="color: ${sectionColor}; font-size: 1.8rem; font-weight: 700; letter-spacing: 1px;">${sectionName}</div>
+                            <div style="width: 50px; height: 3px; background: ${sectionColor}; margin: 1rem auto 0; border-radius: 2px; transform: scaleX(0); transition: transform 0.8s ease 0.6s;"></div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(transitionOverlay);
+                    
+                    // Animate transition
+                    setTimeout(() => {
+                        transitionOverlay.style.opacity = '1';
+                        const content = transitionOverlay.querySelector('div');
+                        const line = transitionOverlay.querySelector('div div:last-child');
+                        content.style.transform = 'translateY(0)';
+                        content.style.opacity = '1';
+                        setTimeout(() => {
+                            line.style.transform = 'scaleX(1)';
+                        }, 300);
+                    }, 50);
+                    
+                    // Navigate after animation
+                    setTimeout(() => {
+                        console.log('Navigation triggered for section:', sectionAttribute);
+                        let targetUrl = 'index.html';
+                        
+                        if (sectionAttribute === 'virtual-fitting') {
+                            targetUrl = 'virtual-fitting-room.html';
+                            console.log('Setting target URL to:', targetUrl);
+                        } else if (sectionAttribute === 'skills-tools') {
+                            targetUrl = 'skills-tools.html';
+                        } else if (sectionAttribute === 'numbers-matter') {
+                            targetUrl = 'numbers-matter.html';
+                        } else if (sectionAttribute === 'whats-next') {
+                            targetUrl = 'behind-the-scenes.html';
+                        } else if (sectionAttribute !== 'design-process') {
+                            sessionStorage.setItem('navigateToSection', sectionAttribute);
+                            sessionStorage.setItem('useTransition', 'true');
+                            console.log('Setting session storage for section:', sectionAttribute);
+                        }
+                        
+                        console.log('Navigating to:', targetUrl);
+                        window.location.href = targetUrl;
+                    }, 1200);
+                });
+            });
+            
+            // Enhanced close functionality
+            menuOverlay.addEventListener('click', (e) => {
+                if (e.target === menuOverlay) {
+                    closeMenu();
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menuOverlay.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+            
+            console.log('🍔 Enhanced professional menu system ready');
+        });
+    </script>
+</body>
+</html>

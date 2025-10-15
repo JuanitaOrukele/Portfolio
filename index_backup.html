@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | UX Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div class="page-margin"></div>
+    <header class="header">
+        <div class="name">Juanita Orukele</div>
+        <nav class="menu">
+            <a href="#about">About</a>
+        </nav>
+    </header>
+    <nav class="nav">
+        <div class="nav__dots">
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot"></div>
+            <div class="nav__dot active"></div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero__intro">
+                <img src="hero.gif" alt="Profile" class="hero__intro-image">
+            </div>
+            <div class="hero__content">
+                <div class="hero__text">
+                    <h1 class="main-heading">
+                        <div class="statement">
+                            <div class="statement__line-mask">
+                                <div class="statement__line">I design more than just interfaces -</div>
+                            </div>
+                            <div class="statement__line-mask">
+                                <div class="statement__line statement__line--emphasis">I shape experiences.</div>
+                            </div>
+                        </div>
+                    </h1>
+                    <div class="scroll-indicator-text">
+                        <span>Scroll to explore</span>
+                        <span class="arrow">↓</span>
+                    </div>
+                </div>
+                <div class="hero__image-container">
+                    <img src="heroo.gif" alt="Profile" class="hero__image">
+                </div>
+                <div class="visual-elements">
+                        <div class="grid-pattern"></div>
+                        <div class="floating-shapes">
+                            <div class="shape circle"></div>
+                            <div class="shape square"></div>
+                            <div class="shape dots"></div>
+                        </div>
+                        <div class="cursor-follower"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project" data-color="#1a1a1a">
+            <div class="project__content">
+                <h2 class="project__title">Signature Project</h2>
+                <p class="project__description">Your flagship UX/UI project</p>
+                <a href="#" class="project__link">View Case Study →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Signature Project Preview">
+            </div>
+        </section>
+
+        <section class="project" data-color="#2a2a2a">
+            <div class="project__content">
+                <h2 class="project__title">Design Process</h2>
+                <p class="project__description">My approach to UX/UI design</p>
+                <a href="#" class="project__link">Learn More →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Design Process">
+            </div>
+        </section>
+
+        <section class="project" data-color="#1f1f1f">
+            <div class="project__content">
+                <h2 class="project__title">Numbers That Matter</h2>
+                <p class="project__description">Impact and metrics of my work</p>
+                <a href="#" class="project__link">View Stats →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Numbers">
+            </div>
+        </section>
+
+        <section class="project" data-color="#2d2d2d">
+            <div class="project__content">
+                <h2 class="project__title">Skills & Tools</h2>
+                <p class="project__description">My technical expertise</p>
+                <a href="#" class="project__link">Explore →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Skills">
+            </div>
+        </section>
+
+        <section class="project" data-color="#1c1c1c">
+            <div class="project__content">
+                <h2 class="project__title">Behind the Scenes</h2>
+                <p class="project__description">My design process unveiled</p>
+                <a href="#" class="project__link">Discover →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Behind the Scenes">
+            </div>
+        </section>
+
+        <section class="project" data-color="#252525">
+            <div class="project__content">
+                <h2 class="project__title">Future Vision</h2>
+                <p class="project__description">Where I'm headed next</p>
+                <a href="#" class="project__link">Learn More →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Future Vision">
+            </div>
+        </section>
+
+        <section class="project project--small" data-color="#202020">
+            <div class="project__content">
+                <h2 class="project__title">What's Next</h2>
+                <p class="project__description">Upcoming projects and goals</p>
+                <a href="#" class="project__link">Preview →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="What's Next">
+            </div>
+        </section>
+
+        <section class="project" data-color="#1a1a1a">
+            <div class="project__content">
+                <h2 class="project__title">Contact</h2>
+                <p class="project__description">Let's create something amazing together</p>
+                <a href="#" class="project__link">Get in Touch →</a>
+            </div>
+            <div class="project__media">
+                <img src="path-to-your-image.jpg" alt="Contact">
+            </div>
+        </section>
+    </main>
+    <script src="coverletter.js"></script>
+    <script>
+        // Initial setup
+        gsap.set(".statement__line", { opacity: 0, y: "100%" });
+        gsap.set(".hero__content", { opacity: 0, y: "30px" });
+        gsap.set(".hero__intro", { opacity: 1 });
+        
+        const tl = gsap.timeline({ 
+            defaults: { ease: "power2.inOut" } // Smoother easing
+        });
+        
+        // Animation sequence
+        tl.to(".hero__intro", {
+            opacity: 1,
+            duration: 0.1
+        })
+        .to(".hero__intro", {
+            opacity: 0,
+            duration: 1.2, // Longer fade for smoother transition
+            delay: 1.7,    // Hold for 1.7s as requested
+            ease: "power2.inOut"
+        })
+        .to(".hero__content", {
+            opacity: 1,
+            y: "0",
+            duration: 1.4, // Longer duration for smoother movement
+            ease: "power2.out"
+        }, "-=1") // More overlap for seamless transition
+        .to(".statement__line", {
+            opacity: 1,
+            y: "0%",
+            duration: 1.2,
+            stagger: 0.12, // Slightly faster stagger
+            ease: "power2.out"
+        }, "-=1.2"); // More overlap with content animation
+
+        // Cursor follower effect
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor-follower');
+            if (cursor) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            }
+        });
+
+        // Navigation dots
+        const dots = document.querySelectorAll('.nav__dot');
+        const sections = document.querySelectorAll('section');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (currentScroll >= sectionTop - sectionHeight/3) {
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[index]?.classList.add('active');
+                }
+            });
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                sections[index].scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numbers That Matter | UX Design Metrics</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        /* Top Header Layout */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            z-index: 1000;
+        }
+
+        .back-button {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: #333333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: #D08E83;
+        }
+
+        /* Menu System Styling */
+        .menu-icon {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5px 0;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background-color: #1a1a1a;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        .menu-icon:hover span {
+            background-color: #D08E83;
+        }
+
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* FULL PAGE MENU OVERLAY */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 250;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .menu-item {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 600;
+            color: #333333;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .menu-item:hover {
+            transform: translateX(10px);
+        }
+
+        /* Individual menu item colors on hover */
+        .menu-item[data-section="virtual-fitting"]:hover {
+            color: #A82B37 !important;
+            transition: color 0.3s ease;
+        }
+
+        .menu-item[data-section="design-process"]:hover {
+            color: #3162b7 !important;
+            transition: color 0.3s ease;
+        }
+
+        .menu-item[data-section="skills-tools"]:hover {
+            color: #6c7956 !important;
+            transition: color 0.3s ease;
+        }
+
+        .menu-item[data-section="numbers-matter"]:hover,
+        .menu-item.current-page {
+            color: #D08E83 !important;
+            transition: color 0.3s ease;
+        }
+
+        .menu-item[data-section="whats-next"]:hover {
+            color: #e69c1b !important;
+            transition: color 0.3s ease;
+        }
+
+        .menu-item[data-section="contact"]:hover {
+            color: #c38e9f !important;
+            transition: color 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            padding: 8rem 0 4rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Numbers Section */
+        .numbers-section {
+            padding: 6rem 0;
+            background: #fff;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .number-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(208, 142, 131, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .number-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(208, 142, 131, 0.15);
+            border-color: rgba(208, 142, 131, 0.3);
+        }
+
+        .number {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            color: #D08E83;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .number-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .number-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .impact-title {
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .impact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2.5rem;
+            border-left: 4px solid #D08E83;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(208, 142, 131, 0.15);
+        }
+
+        .impact-metric {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #D08E83;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .impact-details {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .top-header {
+                padding: 1.5rem;
+            }
+
+            .header {
+                padding: 6rem 0 3rem 0;
+            }
+
+            .numbers-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+
+            .number-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .impact-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .impact-card {
+                padding: 2rem;
+            }
+
+            .numbers-section,
+            .impact-section {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <nav class="menu">
+            <div class="menu-icon" id="menuIcon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <a href="index.html" class="back-button">Home</a>
+    </header>
+
+    <!-- Full Page Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" data-section="virtual-fitting">VIRTUAL FITTING ROOM</div>
+                <div class="menu-item" data-section="design-process">THE PROCESS</div>
+                <div class="menu-item" data-section="skills-tools">SKILLS & TOOLS</div>
+                <div class="menu-item current-page" data-section="numbers-matter">NUMBERS THAT MATTER</div>
+                <div class="menu-item" data-section="whats-next">BEHIND THE SCENES</div>
+                <div class="menu-item" data-section="contact">CONTACT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="header">
+        <div class="container">
+            <h1 class="hero-title">Numbers That Matter</h1>
+            <p class="hero-subtitle">Measuring impact through data-driven design decisions and user-centered outcomes</p>
+        </div>
+    </section>
+
+    <!-- Research and Discovery Section -->
+    <section class="numbers-section">
+        <div class="container">
+            <h2 class="impact-title">Research and Discovery</h2>
+            <div class="numbers-grid">
+                <div class="number-card">
+                    <div class="number">50+</div>
+                    <div class="number-label">Survey Responses</div>
+                    <div class="number-description">Survey responses analysed to gather quantitative insights and validate user preferences across target demographics.</div>
+                </div>
+
+                <div class="number-card">
+                    <div class="number">10</div>
+                    <div class="number-label">User Interviews</div>
+                    <div class="number-description">User interviews conducted to understand user behaviors, motivations, and pain points through in-depth qualitative research.</div>
+                </div>
+
+                <div class="number-card">
+                    <div class="number">5</div>
+                    <div class="number-label">Focus Group Discussions</div>
+                    <div class="number-description">Focus group discussions held to gather collective insights and validate design concepts with target user groups.</div>
+                </div>
+
+                <div class="number-card">
+                    <div class="number">126</div>
+                    <div class="number-label">Data Points Coded</div>
+                    <div class="number-description">Data points coded and categorised to identify patterns, themes, and actionable insights from research findings.</div>
+                </div>
+
+                <div class="number-card">
+                    <div class="number">11</div>
+                    <div class="number-label">Recurring Pain Points</div>
+                    <div class="number-description">Recurring user pain points identified through comprehensive analysis of user feedback and behavioral data.</div>
+                </div>
+
+                <div class="number-card">
+                    <div class="number">6</div>
+                    <div class="number-label">Key User Goals</div>
+                    <div class="number-description">Key user goals defined based on research insights to guide design decisions and feature prioritization.</div>
+                </div>
+
+                <div class="number-card">
+                    <div class="number">3</div>
+                    <div class="number-label">Competitor Platforms</div>
+                    <div class="number-description">Competitor platforms benchmarked to identify market opportunities and best practices for user experience design.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="impact-title">Real Impact, Measurable Results</h2>
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <div class="impact-metric">81%</div>
+                    <div class="impact-label">User Clarity</div>
+                    <div class="impact-details">Of users said the fitting process felt "clear and easy" after design refinements.</div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-metric">67%</div>
+                    <div class="impact-label">Increased Confidence</div>
+                    <div class="impact-details">Reported increased confidence in online purchases through virtual fitting experience.</div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-metric">0</div>
+                    <div class="impact-label">Privacy Concerns</div>
+                    <div class="impact-details">Reported discomfort uploading images post-privacy refinements, ensuring user trust.</div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-metric">100%</div>
+                    <div class="impact-label">Task Completion</div>
+                    <div class="impact-details">Of test participants completed the virtual fitting process successfully.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // MENU SYSTEM
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuIcon = document.getElementById('menuIcon');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            // Toggle menu open/close
+            menuIcon.addEventListener('click', () => {
+                if (menuOverlay.classList.contains('active')) {
+                    closeMenu();
+                } else {
+                    menuOverlay.classList.add('active');
+                    menuIcon.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+            
+            // Close menu
+            function closeMenu() {
+                menuOverlay.classList.remove('active');
+                menuIcon.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Close menu when clicking outside menu items
+            menuOverlay.addEventListener('click', (e) => {
+                if (e.target === menuOverlay) {
+                    closeMenu();
+                }
+            });
+            
+            // Close menu with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menuOverlay.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+            
+            // Menu item navigation
+            menuItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    const sectionAttribute = item.getAttribute('data-section');
+                    
+                    // Don't navigate if current page
+                    if (sectionAttribute === 'numbers-matter') {
+                        closeMenu();
+                        return;
+                    }
+                    
+                    let targetUrl = 'index.html';
+                    
+                    // Navigate to specific pages
+                    if (sectionAttribute === 'virtual-fitting') {
+                        targetUrl = 'virtual-fitting-room.html';
+                    } else if (sectionAttribute === 'design-process') {
+                        targetUrl = 'process.html';
+                    } else if (sectionAttribute === 'skills-tools') {
+                        targetUrl = 'skills-tools.html';
+                    } else if (sectionAttribute === 'whats-next') {
+                        targetUrl = 'behind-the-scenes.html';
+                    } else {
+                        // For other sections, go to index with section navigation
+                        sessionStorage.setItem('navigateToSection', sectionAttribute);
+                        sessionStorage.setItem('useTransition', 'true');
+                    }
+                    
+                    closeMenu();
+                    
+                    // Simple transition and navigation
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 200);
+                });
+            });
+
+            // Dynamic number animation function
+            function animateNumber(element, targetValue, suffix = '', duration = 2000) {
+                const startValue = 0;
+                const startTime = performance.now();
+                
+                function updateNumber(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing function for smooth animation
+                    const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                    const currentValue = Math.floor(startValue + (targetValue - startValue) * easeOutQuart);
+                    
+                    element.textContent = currentValue + suffix;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateNumber);
+                    } else {
+                        element.textContent = targetValue + suffix;
+                    }
+                }
+                
+                requestAnimationFrame(updateNumber);
+            }
+
+            // Extract number value from text
+            function extractNumber(text) {
+                const match = text.match(/(\d+(?:\.\d+)?)/);
+                return match ? parseFloat(match[1]) : 0;
+            }
+
+            // Extract suffix from text
+            function extractSuffix(text) {
+                const match = text.match(/\d+(.*)$/);
+                return match ? match[1] : '';
+            }
+
+            // Animate number cards on scroll
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.hasAnimated) {
+                        // Mark as animated to prevent re-animation
+                        entry.target.hasAnimated = true;
+                        
+                        // Animate card appearance
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        
+                        // Find and animate the number
+                        const numberElement = entry.target.querySelector('.number, .impact-metric');
+                        if (numberElement) {
+                            const originalText = numberElement.getAttribute('data-target') || numberElement.textContent;
+                            const targetValue = extractNumber(originalText);
+                            const suffix = extractSuffix(originalText);
+                            
+                            // Store original value and start animation
+                            numberElement.setAttribute('data-target', originalText);
+                            
+                            // Add slight delay for staggered effect
+                            setTimeout(() => {
+                                animateNumber(numberElement, targetValue, suffix, 2500);
+                            }, Math.random() * 200);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards for animation and prepare numbers
+            document.querySelectorAll('.number-card, .impact-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                
+                // Store original number values
+                const numberElement = card.querySelector('.number, .impact-metric');
+                if (numberElement) {
+                    const originalText = numberElement.textContent;
+                    numberElement.setAttribute('data-target', originalText);
+                    numberElement.textContent = '0' + extractSuffix(originalText);
+                }
+                
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

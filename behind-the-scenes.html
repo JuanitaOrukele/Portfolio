@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the Scenes - Juanita's Design Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            background: transparent;
+        }
+
+        /* Top Header Layout */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            z-index: 1000;
+        }
+
+        .back-button {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: #333333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: #A82B37;
+        }
+
+        /* Menu System Styling */
+        .menu-icon {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5px 0;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background-color: #1a1a1a;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        .menu-icon:hover span {
+            background-color: #A82B37;
+        }
+
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* FULL PAGE MENU OVERLAY */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 250;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .menu-item {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 600;
+            color: #333333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            background: transparent;
+            border: 2px solid transparent;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .menu-overlay.active .menu-item {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .menu-overlay.active .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-overlay.active .menu-item:nth-child(2) { animation-delay: 0.15s; }
+        .menu-overlay.active .menu-item:nth-child(3) { animation-delay: 0.2s; }
+        .menu-overlay.active .menu-item:nth-child(4) { animation-delay: 0.25s; }
+        .menu-overlay.active .menu-item:nth-child(5) { animation-delay: 0.3s; }
+        .menu-overlay.active .menu-item:nth-child(6) { animation-delay: 0.35s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-item:hover {
+            color: #A82B37;
+            border-color: #A82B37;
+            background: rgba(168, 43, 55, 0.05);
+        }
+
+        .menu-item.current-page {
+            color: #A82B37;
+            border-color: #A82B37;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 0px !important;
+            text-align: center;
+            color: #333;
+            background: #ffffff !important;
+            min-height: auto !important;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 0px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Process Section */
+        .process-section {
+            background: white;
+            padding: 80px 0;
+            margin-top: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            margin-top: 3rem;
+            color: #333;
+        }
+
+        .process-stages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stage-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stage-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .stage-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .stage-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .stage-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stage-image {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+            border: 2px dashed #ddd;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stage-image:hover {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .stage-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: transparent;
+            padding: 0px 0 80px 0;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .gallery-item {
+            background: transparent;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: none;
+            transition: all 0.3s ease;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item:not(:first-child) {
+            margin-top: 4rem;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 1.5rem;
+        }
+
+        .gallery-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .gallery-description {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .upload-area {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 3rem;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-subtext {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Research Images */
+        .research-section {
+            grid-column: 1 / -1;
+        }
+
+        .research-images {
+            margin-top: 1.5rem;
+        }
+
+        .research-image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .research-image-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            aspect-ratio: 4/3;
+        }
+
+        .research-image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .research-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .research-image-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-weight: 500;
+        }
+
+        .research-image-item:hover .image-overlay {
+            opacity: 1;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+            cursor: default;
+        }
+
+        .modal-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .modal-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .modal-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .zoom-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10001;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #333;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-arrow:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-arrow.prev {
+            left: 30px;
+        }
+
+        .nav-arrow.next {
+            right: 30px;
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: translateY(-50%) scale(1);
+        }
+
+        .nav-arrow:disabled:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-50%) scale(1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .zoom-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #333;
+            padding: 12px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .zoom-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 2rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1rem 0;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-top: 3rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .process-stages {
+                grid-template-columns: 1fr;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Menu and Home -->
+    <header class="top-header">
+        <nav class="menu">
+            <div class="menu-icon" id="menuIcon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <a href="index.html" class="back-button">Home</a>
+    </header>
+
+    <!-- Full Page Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" data-section="virtual-fitting" onclick="navigateToPage('virtual-fitting-room.html')">VIRTUAL FITTING ROOM</div>
+                <div class="menu-item" data-section="process" onclick="navigateToPage('process.html')">THE PROCESS</div>
+                <div class="menu-item" data-section="skills-tools" onclick="navigateToPage('skills-tools.html')">SKILLS & TOOLS</div>
+                <div class="menu-item" data-section="numbers-matter" onclick="navigateToPage('numbers-matter.html')">NUMBERS THAT MATTER</div>
+                <div class="menu-item current-page" data-section="design-process" onclick="navigateToPage('behind-the-scenes.html')">BEHIND THE SCENES</div>
+                <div class="menu-item" data-section="contact" onclick="navigateToPage('contact.html')">CONTACT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Behind the Scenes</h1>
+            <p class="hero-subtitle">A visual journey through my design process, from initial concepts to final implementations</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Project Gallery</h2>
+            <div class="image-gallery">
+                <div class="gallery-item research-section">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Research</h3>
+                        <p class="gallery-description">User interviews, surveys and card sorting exercises that informed the design decisions.</p>
+                    </div>
+                    <div class="research-images">
+                        <div class="research-image-grid">
+                            <div class="research-image-item" onclick="openModal('Survey1.png', 'Survey Question')">
+                                <img src="Survey1.png" alt="User Survey 1">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('survey2.png', 'Survey Question')">
+                                <img src="survey2.png" alt="User Survey 2">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('survey3.png', 'Survey Question')">
+                                <img src="survey3.png" alt="User Survey 3">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('survey 4.png', 'Survey Question')">
+                                <img src="survey 4.png" alt="User Survey 4">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('survey5.png', 'Survey Question')">
+                                <img src="survey5.png" alt="User Survey 5">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('survey6.png', 'Survey Question')">
+                                <img src="survey6.png" alt="User Survey 6">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Person 4-1.png', 'Survey Question')">
+                                <img src="Person 4-1.png" alt="User Persona 1">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Person 4-2.png', 'Survey Question')">
+                                <img src="Person 4-2.png" alt="User Persona 2">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Survey Card Sorting-1.png', 'Survey Card Sorting Exercise')">>
+                                <img src="Survey Card Sorting-1.png" alt="Survey Card Sorting">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Interview Card Sorting-1.png', 'Interview Card Sorting Exercise')">
+                                <img src="Interview Card Sorting-1.png" alt="Interview Card Sorting">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item research-section">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Early Conceptual Sketches</h3>
+                        <p class="gallery-description">First ideas for the virtual fitting room interface and user flow mapping.</p>
+                    </div>
+                    <div class="research-images">
+                        <div class="research-image-grid">
+                            <div class="research-image-item" onclick="openModal('Digital Sketches-1.png', 'Digital Sketch')">
+                                <img src="Digital Sketches-1.png" alt="Digital Sketch 1">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Digital Sketches-2.png', 'Digital Sketch')">
+                                <img src="Digital Sketches-2.png" alt="Digital Sketch 2">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Digital Sketches-3.png', 'Digital Sketch')">
+                                <img src="Digital Sketches-3.png" alt="Digital Sketch 3">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Digital Sketches-4.png', 'Digital Sketch')">
+                                <img src="Digital Sketches-4.png" alt="Digital Sketch 4">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Digital Sketches-5.png', 'Digital Sketch')">
+                                <img src="Digital Sketches-5.png" alt="Digital Sketch 5">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Digital Sketches-6.png', 'Digital Sketch')">
+                                <img src="Digital Sketches-6.png" alt="Digital Sketch 6">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item research-section">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Users</h3>
+                        <p class="gallery-description">Detailed mapping of user touchpoints and emotional journey through the fitting process.</p>
+                    </div>
+                    <div class="research-images">
+                        <div class="research-image-grid">
+                            <div class="research-image-item" onclick="openModal('UX Coursework (3)-1.png', 'UX Coursework')">
+                                <img src="UX Coursework (3)-1.png" alt="UX Coursework 3">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('UX Coursework (4)-1.png', 'UX Coursework')">
+                                <img src="UX Coursework (4)-1.png" alt="UX Coursework 4">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('UX Coursework (5)-1.png', 'UX Coursework')">
+                                <img src="UX Coursework (5)-1.png" alt="UX Coursework 5">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('UX Coursework (6)-1.png', 'UX Coursework')">
+                                <img src="UX Coursework (6)-1.png" alt="UX Coursework 6">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('Sam Storyboard-1.png', 'User Storyboard')">
+                                <img src="Sam Storyboard-1.png" alt="Sam Storyboard">
+    <!-- Main Content -->
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Project Gallery</h2>
+            <div class="image-gallery">an>🔍 Click to view</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item research-section">
+                    <div class="gallery-caption">
+                        <h3 class="gallery-title">Live Product</h3>
+                        <p class="gallery-description">Screenshots of the final implemented design.</p>
+                    </div>
+                    <div class="research-images">
+                        <div class="research-image-grid">
+                            <div class="research-image-item" onclick="openModal('live1.png', 'Live Product')">
+                                <img src="live1.png" alt="Live Product 1">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live2.png', 'Live Product')">
+                                <img src="live2.png" alt="Live Product 2">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live3.png', 'Live Product')">
+                                <img src="live3.png" alt="Live Product 3">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live4.png', 'Live Product')">
+                                <img src="live4.png" alt="Live Product 4">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live5.png', 'Live Product')">
+                                <img src="live5.png" alt="Live Product 5">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live6.png', 'Live Product')">
+                                <img src="live6.png" alt="Live Product 6">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live7.png', 'Live Product')">
+                                <img src="live7.png" alt="Live Product 7">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                            <div class="research-image-item" onclick="openModal('live8.png', 'Live Product')">
+                                <img src="live8.png" alt="Live Product 8">
+                                <div class="image-overlay">
+                                    <span>🔍 Click to view</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // FULL PAGE MENU SYSTEM
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuIcon = document.getElementById('menuIcon');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            // Menu toggle functionality
+            menuIcon.addEventListener('click', (e) => {
+                if (menuOverlay.classList.contains('active')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+            
+            function openMenu() {
+                menuOverlay.classList.add('active');
+                menuIcon.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Stagger menu item animations
+                menuItems.forEach((item, index) => {
+                    item.style.animation = `fadeInUp 0.5s ease forwards`;
+                    item.style.animationDelay = `${0.1 + index * 0.05}s`;
+                });
+            }
+            
+            function closeMenu() {
+                menuOverlay.classList.remove('active');
+                menuIcon.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset animations
+                menuItems.forEach(item => {
+                    item.style.animation = '';
+                    item.style.animationDelay = '';
+                });
+            }
+            
+            // Menu item interactions
+            menuItems.forEach((item) => {
+                item.addEventListener('click', () => {
+                    closeMenu();
+                });
+            });
+            
+            // Close menu on overlay click
+            menuOverlay.addEventListener('click', (e) => {
+                if (e.target === menuOverlay) {
+                    closeMenu();
+                }
+            });
+            
+            // Close menu on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menuOverlay.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+        });
+
+        // Navigation function
+        function navigateToPage(url) {
+            if (url && url !== '#') {
+                window.location.href = url;
+            }
+        }
+
+
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.stage-card, .gallery-item').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // Modal functionality for research images with drag, zoom and navigation
+        let currentZoom = 1;
+        let panX = 0;
+        let panY = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let currentImageIndex = 0;
+        let currentImageArray = [];
+
+        // Define image arrays for each section
+        const imageArrays = {
+            research: [
+                { src: 'Survey1.png', title: 'Survey Question' },
+                { src: 'survey2.png', title: 'Survey Question' },
+                { src: 'survey3.png', title: 'Survey Question' },
+                { src: 'survey 4.png', title: 'Survey Question' },
+                { src: 'survey5.png', title: 'Survey Question' },
+                { src: 'survey6.png', title: 'Survey Question' },
+                { src: 'Person 4-1.png', title: 'Survey Question' },
+                { src: 'Person 4-2.png', title: 'Survey Question' },
+                { src: 'Survey Card Sorting-1.png', title: 'Survey Card Sorting Exercise' },
+                { src: 'Interview Card Sorting-1.png', title: 'Interview Card Sorting Exercise' }
+            ],
+            sketches: [
+                { src: 'Digital Sketches-1.png', title: 'Digital Sketch' },
+                { src: 'Digital Sketches-2.png', title: 'Digital Sketch' },
+                { src: 'Digital Sketches-3.png', title: 'Digital Sketch' },
+                { src: 'Digital Sketches-4.png', title: 'Digital Sketch' },
+                { src: 'Digital Sketches-5.png', title: 'Digital Sketch' },
+                { src: 'Digital Sketches-6.png', title: 'Digital Sketch' }
+            ],
+            userJourney: [
+                { src: 'UX Coursework (3)-1.png', title: 'UX Coursework' },
+                { src: 'UX Coursework (4)-1.png', title: 'UX Coursework' },
+                { src: 'UX Coursework (5)-1.png', title: 'UX Coursework' },
+                { src: 'UX Coursework (6)-1.png', title: 'UX Coursework' },
+                { src: 'Sam Storyboard-1.png', title: 'User Storyboard' },
+                { src: 'Layla Storyboard-1.png', title: 'User Storyboard' },
+                { src: 'Journey Maps-1.png', title: 'Journey Map' },
+                { src: 'Journey Maps-2.png', title: 'Journey Map' }
+            ],
+            liveProduct: [
+                { src: 'live1.png', title: 'Live Product' },
+                { src: 'live2.png', title: 'Live Product' },
+                { src: 'live3.png', title: 'Live Product' },
+                { src: 'live4.png', title: 'Live Product' },
+                { src: 'live5.png', title: 'Live Product' },
+                { src: 'live6.png', title: 'Live Product' },
+                { src: 'live7.png', title: 'Live Product' },
+                { src: 'live8.png', title: 'Live Product' }
+            ]
+        };
+
+        function openModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            // Determine which array this image belongs to
+            let foundArray = null;
+            let foundIndex = 0;
+            
+            Object.keys(imageArrays).forEach(arrayKey => {
+                const index = imageArrays[arrayKey].findIndex(img => img.src === imageSrc);
+                if (index !== -1) {
+                    foundArray = arrayKey;
+                    foundIndex = index;
+                }
+            });
+            
+            if (foundArray) {
+                currentImageArray = imageArrays[foundArray];
+                currentImageIndex = foundIndex;
+            } else {
+                // Fallback for images not in arrays
+                currentImageArray = [{ src: imageSrc, title: title }];
+                currentImageIndex = 0;
+            }
+            
+            updateModalImage();
+            modal.style.display = 'block';
+            currentZoom = 1;
+            panX = 0;
+            panY = 0;
+            updateImageTransform();
+            updateNavigationButtons();
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+            
+            // Add drag event listeners
+            setupDragListeners();
+        }
+
+        function updateModalImage() {
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const currentImage = currentImageArray[currentImageIndex];
+            
+            modalImage.src = currentImage.src;
+            modalTitle.textContent = currentImage.title;
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentImageIndex === 0;
+            nextBtn.disabled = currentImageIndex === currentImageArray.length - 1;
+        }
+
+        function navigateImage(direction) {
+            if (direction === 'prev' && currentImageIndex > 0) {
+                currentImageIndex--;
+            } else if (direction === 'next' && currentImageIndex < currentImageArray.length - 1) {
+                currentImageIndex++;
+            }
+            
+            updateModalImage();
+            updateNavigationButtons();
+            
+            // Reset zoom and pan when navigating
+            currentZoom = 1;
+            panX = 0;
+            panY = 0;
+            updateImageTransform();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modal.style.display = 'none';
+            currentZoom = 1;
+            panX = 0;
+            panY = 0;
+            
+            // Remove drag event listeners
+            removeDragListeners();
+            
+            // Restore body scroll
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateImageTransform() {
+            const modalImage = document.getElementById('modalImage');
+            modalImage.style.transform = `scale(${currentZoom}) translate(${panX}px, ${panY}px)`;
+            modalImage.style.cursor = currentZoom > 1 ? 'grab' : 'default';
+        }
+
+        function zoomIn() {
+            currentZoom = Math.min(currentZoom + 0.25, 3);
+            updateImageTransform();
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(currentZoom - 0.25, 0.5);
+            // Reset pan when zooming out to fit
+            if (currentZoom <= 1) {
+                panX = 0;
+                panY = 0;
+            }
+            updateImageTransform();
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            panX = 0;
+            panY = 0;
+            updateImageTransform();
+        }
+
+        // Drag functionality
+        function setupDragListeners() {
+            const modalImage = document.getElementById('modalImage');
+            
+            // Mouse events
+            modalImage.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', endDrag);
+            
+            // Touch events for mobile
+            modalImage.addEventListener('touchstart', startDragTouch);
+            document.addEventListener('touchmove', dragTouch);
+            document.addEventListener('touchend', endDrag);
+        }
+
+        function removeDragListeners() {
+            const modalImage = document.getElementById('modalImage');
+            
+            // Mouse events
+            modalImage.removeEventListener('mousedown', startDrag);
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', endDrag);
+            
+            // Touch events
+            modalImage.removeEventListener('touchstart', startDragTouch);
+            document.removeEventListener('touchmove', dragTouch);
+            document.removeEventListener('touchend', endDrag);
+        }
+
+        function startDrag(e) {
+            if (currentZoom <= 1) return;
+            isDragging = true;
+            startX = e.clientX - panX;
+            startY = e.clientY - panY;
+            document.getElementById('modalImage').style.cursor = 'grabbing';
+            e.preventDefault();
+        }
+
+        function startDragTouch(e) {
+            if (currentZoom <= 1) return;
+            isDragging = true;
+            const touch = e.touches[0];
+            startX = touch.clientX - panX;
+            startY = touch.clientY - panY;
+            e.preventDefault();
+        }
+
+        function drag(e) {
+            if (!isDragging || currentZoom <= 1) return;
+            
+            panX = e.clientX - startX;
+            panY = e.clientY - startY;
+            
+            // Limit panning to prevent image from going too far
+            const maxPan = 100 * currentZoom;
+            panX = Math.max(-maxPan, Math.min(maxPan, panX));
+            panY = Math.max(-maxPan, Math.min(maxPan, panY));
+            
+            updateImageTransform();
+            e.preventDefault();
+        }
+
+        function dragTouch(e) {
+            if (!isDragging || currentZoom <= 1) return;
+            
+            const touch = e.touches[0];
+            panX = touch.clientX - startX;
+            panY = touch.clientY - startY;
+            
+            // Limit panning to prevent image from going too far
+            const maxPan = 100 * currentZoom;
+            panX = Math.max(-maxPan, Math.min(maxPan, panX));
+            panY = Math.max(-maxPan, Math.min(maxPan, panY));
+            
+            updateImageTransform();
+            e.preventDefault();
+        }
+
+        function endDrag() {
+            isDragging = false;
+            const modalImage = document.getElementById('modalImage');
+            modalImage.style.cursor = currentZoom > 1 ? 'grab' : 'default';
+        }
+
+        // Close modal on ESC key and navigate with arrow keys
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            } else if (e.key === 'ArrowLeft') {
+                navigateImage('prev');
+            } else if (e.key === 'ArrowRight') {
+                navigateImage('next');
+            }
+        });
+    </script>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-controls">
+                <button class="modal-btn" onclick="resetZoom()" title="Reset Zoom">↻</button>
+                <button class="modal-btn" onclick="closeModal()" title="Close">✕</button>
+            </div>
+            <button id="prevBtn" class="nav-arrow prev" onclick="navigateImage('prev')" title="Previous Image">‹</button>
+            <button id="nextBtn" class="nav-arrow next" onclick="navigateImage('next')" title="Next Image">›</button>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="zoom-controls">
+                <button class="zoom-btn" onclick="zoomOut()">Zoom Out</button>
+                <button class="zoom-btn" onclick="resetZoom()">Reset</button>
+                <button class="zoom-btn" onclick="zoomIn()">Zoom In</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

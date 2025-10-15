@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | UX Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        /* Navigation Styles */
+        .top-nav {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .menu-wrapper {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #c38e9f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c38e9f;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+        }
+
+        .nav-icon:hover {
+            background: #c38e9f;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(195, 142, 159, 0.2);
+        }
+
+        .nav-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Menu Overlay */
+            .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+        }
+
+        .menu-icon.active svg {
+            transform: rotate(90deg);
+        }        .menu-content {
+            text-align: center;
+        }
+
+        .menu-item {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: #333333;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            border: 2px solid transparent;
+        }
+
+        .menu-item:hover {
+            color: #c38e9f;
+            background: rgba(195, 142, 159, 0.1);
+            border-color: #c38e9f;
+            transform: translateX(10px);
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                top: 1rem;
+                left: 1rem;
+                right: 1rem;
+            }
+
+            .nav-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .menu-item {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        /* Contact Page Specific Styles */
+        .contact-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding-left: 7.5px; /* Match the margin width */
+        }
+
+        .contact-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                rgba(195, 142, 159, 0.08) 0%, 
+                transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .contact-title {
+            color: #c38e9f;
+            font-family: 'DM Serif Text', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .contact-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #c38e9f, #d499aa, #c38e9f);
+        }
+
+        .contact-subtitle {
+            color: #c38e9f;
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 4rem;
+            align-items: start;
+            padding: 0 2rem;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(195, 142, 159, 0.1);
+            border: 1px solid rgba(195, 142, 159, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            color: #c38e9f;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #333333;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+        }
+
+        .contact-link:hover {
+            background: rgba(195, 142, 159, 0.1);
+            border-color: rgba(195, 142, 159, 0.3);
+            transform: translateX(5px);
+        }
+
+        .contact-link.special-button {
+            background: rgba(195, 142, 159, 0.1);
+            border: 2px solid #c38e9f;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .contact-link.special-button:hover {
+            background: #c38e9f;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(195, 142, 159, 0.3);
+        }
+
+        .contact-link.special-button:hover svg {
+            color: white;
+        }
+
+        .contact-link svg {
+            width: 24px;
+            height: 24px;
+            color: #c38e9f;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(195, 142, 159, 0.1);
+            border: 1px solid rgba(195, 142, 159, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #c38e9f;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(195, 142, 159, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #333333;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #c38e9f;
+            background: white;
+            box-shadow: 0 5px 15px rgba(195, 142, 159, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #c38e9f;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid #c38e9f;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #c38e9f;
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .submit-button:hover {
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(195, 142, 159, 0.3);
+        }
+
+        .submit-button:hover::before {
+            left: 0;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #c38e9f;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #c38e9f;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link:hover {
+            background: #c38e9f;
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 968px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .contact-hero {
+                padding: 5rem 1rem 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-info,
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .back-link {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-page">
+        <nav class="top-nav">
+            <div class="menu-wrapper">
+                <button class="nav-icon menu-icon" id="menuToggle" title="Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 6.75A.75.75 0 013.75 6h16.5a.75.75 0 010 1.5H3.75A.75.75 0 013 6.75zM3 12a.75.75 0 01.75-.75h16.5a.75.75 0 010 1.5H3.75A.75.75 0 013 12zm0 5.25a.75.75 0 01.75-.75h16.5a.75.75 0 010 1.5H3.75a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+
+            <a href="index.html" class="nav-icon home-icon" title="Home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+                    <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+                </svg>
+            </a>
+
+                <!-- Menu Overlay -->
+                <div class="menu-overlay" id="menuOverlay">
+                    <div class="menu-content">
+                        <a href="virtual-fitting-room.html" class="menu-item">Virtual Fitting Room</a>
+                        <a href="process.html" class="menu-item">The Process</a>
+                        <a href="skills-tools.html" class="menu-item">Skills & Tools</a>
+                        <a href="numbers-matter.html" class="menu-item">Numbers That Matter</a>
+                        <a href="behind-the-scenes.html" class="menu-item">Behind The Scenes</a>
+                        <a href="contact.html" class="menu-item">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="contact-hero">
+            <div class="contact-content">
+                <div class="contact-header">
+                    <h1 class="contact-title">Let's Connect</h1>
+                    <p class="contact-subtitle">I love creating experiences that make people pause, smile, and stay a little longer. Whether you're a recruiter, designer, or just curious — reach out.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-section">
+                            <h2 class="section-title">Email</h2>
+                            <a href="mailto:juanitaorukele10@gmail.com" class="contact-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/>
+                                    <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/>
+                                </svg>
+                                juanitaorukele10@gmail.com
+                            </a>
+                        </div>
+
+                        <div class="contact-section">
+                            <h2 class="section-title">LinkedIn</h2>
+                            <a href="https://www.linkedin.com/in/juanita-orukele" target="_blank" class="contact-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+                                </svg>
+                                Connect on LinkedIn
+                            </a>
+                        </div>
+
+                        <div class="contact-section">
+                            <h2 class="section-title">Location</h2>
+                            <div class="contact-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                                </svg>
+                                London, UK
+                            </div>
+                        </div>
+
+                        <div class="contact-section">
+                            <h2 class="section-title">Other Projects</h2>
+                            <a href="https://juanitaorukeleportfolio.my.canva.site/" target="_blank" class="contact-link special-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H8l4-7v4h3l-4 7z"/>
+                                </svg>
+                                View Website
+                            </a>
+                        </div>
+
+                        <div class="contact-section">
+                            <h2 class="section-title">Resume</h2>
+                            <a href="Brown Minimalist UI UX Designer A4 Document.pdf" target="_blank" class="contact-link special-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 13.99V13h2v2.99h2L12 19l-3-3.01h2z"/>
+                                </svg>
+                                Open CV
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <form action="https://formspree.io/f/xdkwykwv" method="POST">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" id="name" name="name" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" name="subject" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" name="message" class="form-textarea" required></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-button">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            if (menuToggle && menuOverlay) {
+                menuToggle.addEventListener('click', function() {
+                    menuOverlay.classList.toggle('active');
+                    menuToggle.classList.toggle('active');
+                    document.body.style.overflow = menuOverlay.classList.contains('active') ? 'hidden' : 'auto';
+                });
+            }
+        });
+
+        // Mouse movement effect
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            document.querySelector('.contact-hero').style.setProperty('--mouse-x', `${x}%`);
+            document.querySelector('.contact-hero').style.setProperty('--mouse-y', `${y}%`);
+        });
+
+        // Smooth scroll animation for iOS
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Add smooth reveal animations
+        gsap.from('.contact-title', {
+            y: 30,
+            opacity: 0,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.contact-subtitle', {
+            y: 20,
+            opacity: 0,
+            duration: 1,
+            delay: 0.2,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.contact-grid > *', {
+            y: 30,
+            opacity: 0,
+            duration: 1,
+            delay: 0.4,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>
